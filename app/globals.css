@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/**
+ * globals.css
+ *
+ * Global styles and the centralized color palette for the TicTacToe app.
+ *
+ * HOW THE COLOR SYSTEM WORKS:
+ * 1. `:root` defines raw hex values with short semantic names (--surface, --accent, etc.)
+ * 2. `@theme inline` maps each raw var to a Tailwind token using a different name.
+ *    IMPORTANT: the names MUST be different to avoid circular CSS references.
+ *    e.g. `:root { --surface: #1a1a1a }` → `@theme inline { --color-surface: var(--surface) }`
+ * 3. Tailwind generates utility classes from the @theme tokens:
+ *    --color-surface → bg-surface, text-surface, border-surface, etc.
+ *
+ * TO CHANGE THE THEME:
+ * Edit only the hex values in the :root block. Every component updates automatically.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+:root {
+  /* ── Base ─────────────────────────────────────────────── */
+  --background: #0f0f0f;       /* Page background — near black */
+  --foreground: #f0f0f0;       /* Default body text */
+
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --surface: #1a1a1a;          /* Card / container background */
+  --cell: #242424;             /* Board cell background */
+  --cell-hover: #2e2e2e;       /* Cell background on hover */
+  --border: #2d2d2d;           /* Grid line / border color */
+
+  /* ── Brand & Accent ───────────────────────────────────── */
+  --accent: #6366f1;           /* Primary accent — indigo */
+
+  /* ── Text ─────────────────────────────────────────────── */
+  --content: #f0f0f0;          /* Main readable text */
+  --muted: #6b7280;            /* Secondary / label text */
+
+  /* ── Player Markers ───────────────────────────────────── */
+  --x: #6366f1;                /* X marker color — indigo */
+  --o: #f43f5e;                /* O marker color — rose */
+
+  /* ── Game State ───────────────────────────────────────── */
+  --win: #22c55e;              /* Winning cell highlight — green */
+
+  /* ── Typography ───────────────────────────────────────── */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/**
+ * @theme inline maps the :root vars above to Tailwind utility classes.
+ * Note: left-hand names (--color-*) differ from :root names to avoid circular references.
+ *
+ * Generated Tailwind classes:
+ *   bg-surface, bg-cell, bg-cell-hover, bg-accent, bg-win, bg-border
+ *   text-content, text-muted, text-x, text-o, text-accent, text-win
+ *   border-border
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-cell: var(--cell);
+  --color-cell-hover: var(--cell-hover);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-content: var(--content);
+  --color-muted: var(--muted);
+  --color-x: var(--x);
+  --color-o: var(--o);
+  --color-win: var(--win);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
